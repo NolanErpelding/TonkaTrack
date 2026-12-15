@@ -3,5 +3,6 @@
     "livePreview.useIntegratedBrowser": false,
     "markdown.preview.frontMatter": "hide",
     "editor.defaultFormatter": "vscode.html-language-features",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "liveServer.settings.useLocalIp": true
 }
