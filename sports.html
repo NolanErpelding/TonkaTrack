@@ -158,13 +158,23 @@ permalink: /sports/
                 padding: 2rem 1rem;
             }
 
+            /* One card at a time, snapped to the middle of the screen. The side
+               padding is what lets the first and last cards center too. */
+            .main-content {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
             .teams-container {
-                gap: 20px;
+                gap: 16px;
+                padding: 20px max(2rem, calc(50% - 210px));
             }
 
             .team-card {
-                min-width: 280px;
+                flex: 0 0 100%;
+                min-width: 0;
                 padding: 30px;
+                scroll-snap-align: center;
             }
 
             .team-card h2 {

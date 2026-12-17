@@ -288,6 +288,40 @@ permalink: /mtfcca/
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+
+        /* ── PHONES: less side padding, so nested boxes leave room for text ── */
+        @media (max-width: 600px) {
+            .main-content {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .content-section {
+                padding: 1.75rem 1rem;
+            }
+
+            .content-section ul,
+            .content-section ol {
+                margin-left: 0;
+                padding-left: 1.25rem;
+            }
+
+            .leader-card {
+                padding: 1.5rem 0.875rem;
+            }
+
+            /* Cards run to both edges of the screen */
+            .content-section {
+                margin-left: 0;
+                margin-right: 0;
+                border-radius: 0;
+            }
+            .content-section p,
+            .content-section li,
+            .faq-answer {
+                line-height: 1.8;
+            }
+        }
     </style>
 </head>
 

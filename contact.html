@@ -620,6 +620,45 @@ permalink: /contact/
                 font-size: 1rem;
             }
         }
+
+        /* ── PHONES: less side padding, so nested boxes leave room for text ── */
+        @media (max-width: 600px) {
+            .main-content {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            /* Cards run to both edges of the screen */
+            .tab-buttons-wrapper,
+            .tab-content,
+            .mtfcca-section {
+                margin-left: 0;
+                margin-right: 0;
+                border-radius: 0;
+            }
+
+            .tab-buttons {
+                padding: 0 0.75rem;
+            }
+
+            .tab-content,
+            .mtfcca-section {
+                padding: 1.75rem 1rem;
+            }
+
+            .coach-card {
+                padding: 1.5rem 0.875rem;
+            }
+
+            .coaches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-content p,
+            .mtfcca-section p {
+                line-height: 1.8;
+            }
+        }
     </style>
 </head>
 

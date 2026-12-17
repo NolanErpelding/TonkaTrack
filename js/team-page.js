@@ -112,6 +112,12 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
+// Escapes a file or folder name and lets it wrap after each underscore, so
+// names like the_long_race_results don't push the buttons out of their card.
+function breakableName(str) {
+    return escapeHtml(str).replace(/_/g, '_<wbr>');
+}
+
 const IMAGE_BASE = '../';
 function resolveImageUrl(path) {
     if (!path || !path.trim()) return '';
@@ -144,7 +150,7 @@ function cmsFileCardHtml(name, driveId, desc) {
     const downloadUrl = 'https://drive.google.com/uc?id=' + driveId + '&export=download';
     return '<div class="file-item">' +
         '<div class="file-info">' +
-        '<div class="file-name">' + escapeHtml(name) + '</div>' +
+        '<div class="file-name">' + breakableName(name) + '</div>' +
         (desc ? '<div class="file-description">' + escapeHtml(desc) + '</div>' : '') +
         '</div>' +
         '<div class="file-actions">' +
@@ -625,7 +631,7 @@ function buildLinkItem(file) {
     item.innerHTML =
         '<div class="file-info">' +
         '<div class="file-name"><i class="fa-solid fa-link file-link-icon" aria-hidden="true"></i>' +
-        escapeHtml(file.name) + '</div>' +
+        breakableName(file.name) + '</div>' +
         '<div class="file-description">' + escapeHtml(details) + '</div>' +
         '</div>' +
         '<div class="file-actions">' +
@@ -656,7 +662,7 @@ function buildFileItem(file) {
 
     fileItem.innerHTML =
         '<div class="file-info">' +
-        '<div class="file-name">' + escapeHtml(file.name) + '</div>' +
+        '<div class="file-name">' + breakableName(file.name) + '</div>' +
         '<div class="file-description">' + escapeHtml(file.description) + ' • ' + displaySize +
         (updated ? ' • Updated ' + updated : '') + '</div>' +
         '</div>' +
@@ -709,7 +715,7 @@ function renderFileTreeInto(container, node, ctx) {
         header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         header.innerHTML =
             '<i class="fa-solid fa-folder file-folder-icon" aria-hidden="true"></i>' +
-            '<span class="file-folder-name">' + escapeHtml(folder.name) + '</span>' +
+            '<span class="file-folder-name">' + breakableName(folder.name) + '</span>' +
             '<span class="file-folder-count">' + countTreeFiles(folder) + '</span>' +
             '<i class="fa-solid fa-chevron-down file-folder-chevron" aria-hidden="true"></i>';
 
